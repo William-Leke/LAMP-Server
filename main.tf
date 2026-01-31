@@ -3,11 +3,11 @@ provider "aws" {
   region = "us-east-2"  
 }
 
-# Fetch available availability zones
+# Fetch available availability zones in the region
 data "aws_availability_zones" "available" {
   state = "available"
 }
-# Fetch the latest Amazon Linux 2 AMI
+# Fetch the latest Amazon Linux 2 AMI forr the EC2 instance
 data "aws_ami" "amazon_linux_2" {
   most_recent = true
   owners      = ["amazon"]
@@ -23,7 +23,7 @@ data "aws_ami" "amazon_linux_2" {
   }
 }
 
-# Create a VPC
+# Create a VPC for the LAMP stack
 resource "aws_vpc" "lamp" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_support   = true
@@ -34,7 +34,7 @@ resource "aws_vpc" "lamp" {
   }
 }
 
-# Create an Internet Gateway
+# Create an Internet Gateway 
 resource "aws_internet_gateway" "lamp" {
   vpc_id = aws_vpc.lamp.id
 
